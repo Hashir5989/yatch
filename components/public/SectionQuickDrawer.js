@@ -222,6 +222,46 @@ export default function SectionQuickDrawer({
           </div>
         )}
 
+        {/* Secondary Image Card field */}
+        {(section.secondaryImageUrl !== undefined || section.id === "home-vision") && (
+          <div>
+            <label className="block text-[10px] uppercase tracking-wider text-[#8A96A6] mb-1 font-semibold">
+              Secondary Image Card
+            </label>
+            <div className="space-y-2">
+              {section.secondaryImageUrl && (
+                <div className="relative aspect-video rounded-sm overflow-hidden border border-[#222E42]">
+                  <img src={section.secondaryImageUrl} alt="Secondary Thumb" className="w-full h-full object-cover" />
+                </div>
+              )}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={section.secondaryImageUrl || ""}
+                  onChange={(e) => onUpdateSection({ secondaryImageUrl: e.target.value })}
+                  placeholder="/images/..."
+                  className="flex-1 px-3 py-1.5 bg-[#090D14] border border-[#1E2838] rounded-sm text-xs text-white focus:outline-none focus:border-[#C5A880]"
+                />
+                <button
+                  type="button"
+                  onClick={() => onOpenMediaPicker("secondaryImageUrl", section.secondaryImageUrl)}
+                  className="px-2.5 py-1.5 rounded-sm bg-[#1A2230] hover:bg-[#C5A880] hover:text-[#080B10] text-[#C5A880] border border-[#2A374C] font-medium text-[11px] flex items-center gap-1"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>Choose Media</span>
+                </button>
+              </div>
+              <input
+                type="text"
+                value={section.secondaryCaption || ""}
+                onChange={(e) => onUpdateSection({ secondaryCaption: e.target.value })}
+                placeholder="Secondary card caption (optional)"
+                className="w-full px-3 py-1.5 bg-[#090D14] border border-[#1E2838] rounded-sm text-xs text-white focus:outline-none focus:border-[#C5A880]"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Primary Button & URL Editor */}
         {(section.primaryButtonText !== undefined || section.buttonText !== undefined) && (
           <div className="p-4 bg-[#0A0E15] border border-[#C5A880]/30 rounded-sm space-y-3">

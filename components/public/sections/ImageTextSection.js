@@ -14,9 +14,13 @@ export default function ImageTextSection({
     eyebrow = "OUR VISION",
     heading = "TRANSFORMING THE TOMORROW OF BOATING",
     description = "At ASMARATY, our vision is to set a new standard in yachting, driven by a passion to fulfill boaters' future desires. Our continuing dedication to naval innovation ensures that each vessel is crafted to transform your experience on the water.",
+    description2 = "",
     quote = "",
     imageUrl = "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=80",
     imageAlt = "Shipyard craftsmanship",
+    secondaryImageUrl = "",
+    secondaryImageAlt = "ASMARATY Yacht Craftsmanship",
+    secondaryCaption = "",
     buttonText = "OUR CONCEPT",
     buttonUrl = "/about",
     layoutStyle = "video",
@@ -142,6 +146,19 @@ export default function ImageTextSection({
                 />
               </p>
 
+              {(description2 || isEditable) && (
+                <p className={`text-sm sm:text-base md:text-lg leading-relaxed font-normal saxdor-desc-justified ${isWhite ? "text-[#0E2047]/80" : "text-white/80"}`} style={{ textAlign: "justify", textJustify: "inter-word" }}>
+                  <InlineEditableText
+                    as="span"
+                    value={description2}
+                    isEditable={isEditable}
+                    onChange={(val) => onUpdateField && onUpdateField("description2", val)}
+                    placeholder="Enter second paragraph..."
+                    multiline={true}
+                  />
+                </p>
+              )}
+
               {quote && (
                 <blockquote className="border-l-2 border-[#C6A155] pl-5 py-1 italic text-sm sm:text-base font-light text-[#C6A155]">
                   <InlineEditableText
@@ -190,26 +207,69 @@ export default function ImageTextSection({
             {/* Media / Video Showcase Column */}
             <div className={`lg:col-span-6 relative ${isImageRight ? "lg:order-2" : "lg:order-1"}`}>
               {isVideo ? (
-                <div className={`relative aspect-video w-full overflow-hidden ${isSharedPassion ? "" : "border border-[#0E2047]/15"} group shadow-2xl bg-[#08101C]`}>
-                  <img
-                    src={imageUrl}
-                    alt={imageAlt || heading}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
+                <div className="space-y-4 sm:space-y-5">
+                  {/* Primary Editorial Card */}
+                  <div className={`relative aspect-[16/10] w-full overflow-hidden ${isSharedPassion ? "" : "border border-[#0E2047]/15"} group shadow-2xl bg-[#08101C]`}>
+                    <img
+                      src={imageUrl}
+                      alt={imageAlt || heading}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#08101C]/40 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Edit Photo Trigger in CMS Mode */}
-                  {isEditable && onOpenMediaPicker && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenMediaPicker("imageUrl", imageUrl);
-                      }}
-                      className="absolute top-4 right-4 z-30 px-3 py-1.5 bg-[#08101C]/90 backdrop-blur-md text-[#C6A155] border border-[#C6A155]/60 hover:bg-[#C6A155] hover:text-[#08101C] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transition-all"
-                    >
-                      <ImageIcon className="w-3.5 h-3.5" />
-                      <span>Change Poster</span>
-                    </button>
+                    {/* Edit Photo Trigger in CMS Mode */}
+                    {isEditable && onOpenMediaPicker && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenMediaPicker("imageUrl", imageUrl);
+                        }}
+                        className="absolute top-4 right-4 z-30 px-3 py-1.5 bg-[#08101C]/90 backdrop-blur-md text-[#C6A155] border border-[#C6A155]/60 hover:bg-[#C6A155] hover:text-[#08101C] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transition-all"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5" />
+                        <span>Change Poster</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Secondary Editorial Card */}
+                  {secondaryImageUrl && (
+                    <div className={`relative aspect-[16/10] w-full overflow-hidden ${isSharedPassion ? "" : "border border-[#0E2047]/15"} group shadow-2xl bg-[#08101C]`}>
+                      <img
+                        src={secondaryImageUrl}
+                        alt={secondaryImageAlt || heading}
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#08101C]/75 via-[#08101C]/10 to-transparent pointer-events-none" />
+                      {secondaryCaption && (
+                        <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center gap-2.5 z-20">
+                          <span className="w-5 h-[1px] bg-[#C6A155] shrink-0" />
+                          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#FAF8F5] font-medium drop-shadow">
+                            <InlineEditableText
+                              as="span"
+                              value={secondaryCaption}
+                              isEditable={isEditable}
+                              onChange={(val) => onUpdateField && onUpdateField("secondaryCaption", val)}
+                              placeholder="Caption..."
+                            />
+                          </span>
+                        </div>
+                      )}
+                      {isEditable && onOpenMediaPicker && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenMediaPicker("secondaryImageUrl", secondaryImageUrl);
+                          }}
+                          className="absolute top-3 right-3 z-30 px-2.5 py-1 bg-[#08101C]/90 backdrop-blur-md text-[#C6A155] border border-[#C6A155]/60 hover:bg-[#C6A155] hover:text-[#080B10] text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transition-all"
+                        >
+                          <ImageIcon className="w-3 h-3" />
+                          <span>Change 2nd</span>
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
               ) : (
